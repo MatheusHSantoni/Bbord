@@ -119,7 +119,6 @@ export function Editor({ boardId, boardName, storage, server, deleting, deleteDi
   const [imageError, setImageError] = useState("");
   const [importing, setImporting] = useState(false);
   const pdfInput = useRef<HTMLInputElement>(null);
-  const guide = useRef<HTMLDialogElement>(null);
   const pdfDialog = useRef<HTMLDialogElement>(null);
   const pdfTask = useRef<AbortController | null>(null);
   const [pdfStatus, setPdfStatus] = useState("");
@@ -634,10 +633,6 @@ export function Editor({ boardId, boardName, storage, server, deleting, deleteDi
                 closeBoardActions(event.currentTarget);
                 pdfInput.current?.click();
               }}>Importar PDF</button>
-              <button type="button" onClick={event => {
-                closeBoardActions(event.currentTarget);
-                guide.current?.showModal();
-              }}>Ajuda e personalização</button>
               <button type="button" disabled={!canExport && !board.saveConflict} onClick={(event) => {
                 closeBoardActions(event.currentTarget);
                 exportDialog.current?.showModal();
@@ -731,7 +726,6 @@ export function Editor({ boardId, boardName, storage, server, deleting, deleteDi
 
       <div className="board-workspace">
         <Toolbar
-          guide={guide}
           eraseWhole={eraseWhole}
           onEraseWhole={setEraseWhole}
           recognizeShapes={recognizeShapes}

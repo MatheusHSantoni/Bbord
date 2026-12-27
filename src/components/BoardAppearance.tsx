@@ -19,19 +19,38 @@ export default function BoardAppearance({ surface, onSurfaceChange, pattern, onP
           onChange={event => onSurfaceChange(event.currentTarget.valueAsNumber)} />
         <span aria-hidden="true">{surface}%</span>
       </label>
-      <label className="board-grid-toggle">
-        <input type="checkbox" checked={pattern === "grid"}
-          onChange={event => onPatternChange(event.currentTarget.checked ? "grid" : "none")} />
-        Mostrar grade
+      <label className="board-grid-toggle" htmlFor="show-grid">
+        <input
+          id="show-grid"
+          type="checkbox"
+          checked={pattern === "grid"}
+          onChange={event =>
+            onPatternChange(event.currentTarget.checked ? "grid" : "none")
+          }
+        />
+        <span>Mostrar grade</span>
       </label>
-      <label className="board-grid-toggle">
-        <input type="checkbox" checked={pattern === "lines"}
-          onChange={event => onPatternChange(event.currentTarget.checked ? "lines" : "none")} />
-        Mostrar linhas
+
+      <label className="board-grid-toggle" htmlFor="show-lines">
+        <input
+          id="show-lines"
+          type="checkbox"
+          checked={pattern === "lines"}
+          onChange={event =>
+            onPatternChange(event.currentTarget.checked ? "lines" : "none")
+          }
+        />
+        <span>Mostrar linhas</span>
       </label>
-      <label className="board-grid-toggle" title="Ignore a palma da mão ao escrever com uma caneta digital">
-        <input type="checkbox" checked={penOnly} onChange={event => onPenOnlyChange(event.currentTarget.checked)} />
-        Rejeitar toque da palma
+
+      <label className="board-grid-toggle" htmlFor="pen-only">
+        <input
+          id="pen-only"
+          type="checkbox"
+          checked={penOnly}
+          onChange={event => onPenOnlyChange(event.currentTarget.checked)}
+        />
+        <span>Rejeitar toque da palma</span>
       </label>
     </div>
   );
